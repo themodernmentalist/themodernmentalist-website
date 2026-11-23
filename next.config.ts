@@ -21,6 +21,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // butler.themodernmentalist.com is The Butler's link-in-bio page (public/butler).
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host" as const, value: "butler\\.themodernmentalist\\.com" }],
+          destination: "/butler/index.html",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       oldSiteRedirect("/corporateevents", "https://themodernmentalist.com/corporate"),

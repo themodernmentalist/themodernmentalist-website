@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Butler · Edwin, The Modern Mentalist</title>
+<meta name="description" content="Knock twice. The Butler, Edwin's personal concierge, will see you in.">
+<meta name="theme-color" content="#010703">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://butler.themodernmentalist.com/">
+<meta property="og:title" content="Edwin is expecting you.">
+<meta property="og:description" content="Knock twice. The Butler will see you in.">
+<meta property="og:image" content="https://butler.themodernmentalist.com/butler/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/butler/assets/icon.png">
+<link rel="apple-touch-icon" href="/butler/assets/icon.png">
+<link rel="preload" as="image" href="/butler/assets/door-frame.webp">
+<link rel="preload" as="image" href="/butler/assets/door-leaf.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@400;500;600&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0c1410; --night: #010703; --gold: #d8b878; --gold-soft: #e6c98a; --linen: #efe6d2; --muted: #b9b09b; --note: #f0c419; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--linen); font-family: 'Karla', system-ui, sans-serif; overflow: hidden; -webkit-text-size-adjust: 100%; }
+  button, input { font: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--note); outline-offset: 3px; }
+  input::placeholder { color: #8f8877; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- The door: a fixed 390×844 stage, scaled to the screen ---------- */
+  #door { position: fixed; inset: 0; background: var(--night); overflow: hidden; transition: opacity 900ms ease; z-index: 2; }
+  #door.gone { opacity: 0; pointer-events: none; }
+  #stage { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; transform-origin: 50% 50%; }
+  #zoom { position: absolute; inset: 0; transform-origin: 193px 256px; transition: transform 1600ms cubic-bezier(.65,0,.2,1); }
+  #shake { position: absolute; inset: 0; perspective: 1300px; transition: transform 60ms linear; }
+  .doorway { position: absolute; left: 31.6px; top: 197.6px; width: 322.4px; height: 604.5px; }
+  #hall { overflow: hidden; background: #0a0f0b; }
+  #hall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 50%; transition: opacity 160ms linear; }
+  #hall .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0), rgba(0,0,0,0.45) 100%); }
+  #leaf { transform-origin: 0% 50%; transition: transform 1500ms cubic-bezier(.55,.05,.25,1); box-shadow: 0 0 0 1px rgba(0,0,0,0.6); }
+  #leaf > img { display: block; width: 100%; height: 100%; }
+  #hatch { position: absolute; left: 30px; top: 10px; width: 262px; height: 96px; border-radius: 3px; background: linear-gradient(180deg, #f0dca8 0%, #c9a865 18%, #8c6f3c 55%, #b8975a 82%, #e2c58c 100%); box-shadow: 0 0 0 1px #241b0e, 0 8px 18px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,244,214,0.7); }
+  .rivet { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c9, #b8975a 55%, #4a3a1e); box-shadow: 0 1px 0 rgba(0,0,0,0.5); }
+  #window { position: absolute; left: 9px; top: 9px; width: 244px; height: 78px; overflow: hidden; background: #030504; box-shadow: inset 0 0 0 1px #3a2e1a, inset 0 3px 6px rgba(0,0,0,0.8); perspective: 420px; }
+  #eye { position: absolute; left: -6px; top: 0; width: 512px; height: 156px; transform: scale(0.5); transform-origin: 0 0; }
+  #window .glow { position: absolute; inset: 0; background: radial-gradient(ellipse 50% 80% at 50% 60%, rgba(255,214,140,0.2), rgba(255,214,140,0) 70%), linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.55) 100%); }
+  .slat { position: absolute; left: 0; right: 0; height: 15.6px; border-top: 1px solid rgba(0,0,0,0.7); border-bottom: 1px solid rgba(233,210,154,0.6); background: linear-gradient(180deg, #24402f 0%, #15291d 50%, #0b1810 100%); transform-origin: 50% 0%; transition: transform 560ms cubic-bezier(.6,0,.2,1); }
+  #frame { position: absolute; left: -75px; top: 0; width: 540px; height: 844px; pointer-events: none; }
+  #glint { position: absolute; left: 150px; top: 290px; width: 84px; height: 110px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,226,150,0.45), rgba(255,226,150,0)); opacity: 0; transition: opacity 120ms; pointer-events: none; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 270px 190px at 193px 280px, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%); opacity: 0; transition: opacity 1200ms ease; pointer-events: none; }
+  #knock { position: absolute; left: 232px; top: 318px; font-family: 'Caveat', cursive; font-size: 26px; color: var(--note); transform: rotate(-8deg); opacity: 0; transition: opacity 300ms; pointer-events: none; }
+  #card { position: absolute; left: 28px; right: 28px; top: 452px; padding: 18px 20px 20px; border: 1px solid rgba(216,184,120,0.4); border-radius: 10px; background: rgba(3,8,5,0.9); box-shadow: 0 20px 50px rgba(0,0,0,0.6); opacity: 0; transform: translateY(12px); transition: opacity 500ms ease, transform 500ms ease; pointer-events: none; }
+  #card.on { opacity: 1; transform: none; pointer-events: auto; }
+  #card .who { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+  #card .line { margin-top: 8px; min-height: 48px; font-size: 17px; line-height: 1.45; }
+  #ask { margin-top: 14px; display: none; flex-direction: column; gap: 10px; }
+  #ask.on { display: flex; }
+  #ask label { font-size: 13px; color: var(--muted); }
+  #ask input { height: 48px; padding: 0 14px; border: 1px solid rgba(216,184,120,0.45); border-radius: 8px; background: rgba(12,20,16,0.9); color: var(--linen); font-size: 18px; }
+  .btn-gold { height: 48px; border: 1px solid var(--gold); border-radius: 8px; background: var(--gold); color: var(--ink); font-family: 'Cinzel', serif; font-weight: 600; font-size: 13px; letter-spacing: 0.22em; cursor: pointer; }
+  #skip { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 3; padding: 10px 14px; border: none; background: none; color: rgba(230,201,138,0.7); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.2em; cursor: pointer; }
+  .w { transition: opacity 650ms ease; }
+
+  /* ---------- The Butler's room: fluid chat ---------- */
+  #hub { position: fixed; inset: 0; background: radial-gradient(ellipse 90% 40% at 50% 14%, #22362a 0%, var(--ink) 72%); }
+  #hubIn { position: relative; height: 100%; max-width: 480px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  #call { position: absolute; left: 12px; top: calc(12px + env(safe-area-inset-top)); height: 44px; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(216,184,120,0.55); border-radius: 999px; background: rgba(3,8,5,0.75); color: var(--gold-soft); font-family: 'Cinzel', serif; font-weight: 600; font-size: 11px; letter-spacing: 0.18em; text-decoration: none; white-space: nowrap; z-index: 1; }
+  #hubPortrait { align-self: center; width: 170px; height: 211px; }
+  .wordmark { margin: 2px 0 0; text-align: center; font-family: 'Cinzel', serif; font-weight: 500; font-size: 24px; letter-spacing: 0.14em; line-height: 1.1; }
+  .tagline { margin-top: 5px; text-align: center; font-size: 9.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+  #thread { margin-top: 12px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px; -webkit-overflow-scrolling: touch; }
+  .msg { flex: none; max-width: 86%; padding: 10px 14px; font-size: 15px; line-height: 1.45; }
+  .bot { align-self: flex-start; border: 1px solid rgba(216,184,120,0.3); border-radius: 14px 14px 14px 4px; background: rgba(10,17,13,0.85); color: var(--linen); }
+  .guest { align-self: flex-end; max-width: 80%; border-radius: 14px 14px 4px 14px; background: #e6d7b6; color: #14100a; }
+  .video { align-self: flex-start; flex: none; position: relative; display: block; width: 86%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid rgba(216,184,120,0.45); box-shadow: 0 8px 22px rgba(0,0,0,0.5); background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .slip { align-self: stretch; flex: none; margin: 6px 4px 2px; padding: 14px 16px 12px; border-radius: 4px; background: var(--linen); color: #1d1710; box-shadow: 0 8px 22px rgba(0,0,0,0.55); }
+  .slip .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(29,23,16,0.25); }
+  .slip .title { font-family: 'Cinzel', serif; font-weight: 600; font-size: 12px; letter-spacing: 0.18em; }
+  .slip .no { font-size: 11px; color: #5f523f; }
+  .slip .rows { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .slip .row { display: flex; gap: 10px; font-size: 13px; line-height: 1.35; }
+  .slip .k { flex: none; width: 92px; color: #5f523f; }
+  .slip .v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .slip .foot { margin-top: 10px; display: flex; justify-content: flex-end; }
+  .stamp { transform: rotate(-6deg); border: 2px solid #9c2a1f; border-radius: 3px; padding: 3px 9px; color: #9c2a1f; font-family: 'Cinzel', serif; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; }
+  #optLabel { margin-top: 10px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: none; }
+  #optLabel.on { display: block; }
+  #chips { margin-top: 8px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  #chips::-webkit-scrollbar { display: none; }
+  #chips.wrap { flex-wrap: wrap; }
+  .chip { flex: none; height: 40px; padding: 0 14px; border: 1px solid rgba(216,184,120,0.4); border-radius: 999px; background: transparent; color: var(--gold-soft); font-size: 13.5px; white-space: nowrap; cursor: pointer; }
+  .chip.opt { border-color: var(--gold); background: rgba(216,184,120,0.16); }
+  #bar { margin-top: 10px; display: flex; gap: 8px; }
+  #msg { flex: 1; min-width: 0; height: 48px; padding: 0 18px; border: 1px solid rgba(216,184,120,0.45); border-radius: 24px; background: rgba(10,17,13,0.85); color: var(--linen); font-size: 16px; }
+  #send { flex: none; width: 48px; height: 48px; border: none; border-radius: 50%; background: var(--gold); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .privacy { margin-top: 8px; text-align: center; font-size: 11px; color: #8f8877; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #zoom, #leaf, .slat, #door { transition-duration: 1ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<main id="hub" aria-label="Chat with The Butler">
+  <div id="hubIn">
+    <a id="call" href="tel:+447359342640">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4 Z"/></svg>
+      CALL EDWIN
+    </a>
+    <div id="hubPortrait" role="img" aria-label="The Butler: an engraved portrait of an elderly gentleman in round spectacles and a bow tie, woven from lines of code"></div>
+    <h1 class="wordmark">THE BUTLER</h1>
+    <div class="tagline">Edwin's personal concierge</div>
+    <div id="thread" aria-live="polite"></div>
+    <div id="optLabel">Choose one, or type below</div>
+    <div id="chips"></div>
+    <form id="bar" autocomplete="off">
+      <label for="msg" class="sr">Message The Butler</label>
+      <input id="msg" type="text" enterkeyhint="send" placeholder="Ask a question, or your event date…">
+      <button id="send" type="submit" aria-label="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 L20 4 L14 20 L11 13 Z"/><path d="M11 13 L20 4"/></svg>
+      </button>
+    </form>
+    <div class="privacy">Your details go only to Edwin, to reply to your enquiry.</div>
+  </div>
+</main>
+
+<section id="door" aria-label="The front door of No. 147">
+  <div id="stage">
+    <div id="zoom">
+      <div id="shake">
+        <div id="hall" class="doorway" aria-hidden="true">
+          <img src="/butler/assets/hall-4.jpg" alt="">
+          <img src="/butler/assets/hall-5.jpg" alt="" data-f="5" style="opacity:0">
+          <img src="/butler/assets/hall-6.jpg" alt="" data-f="6" style="opacity:0">
+          <img src="/butler/assets/hall-7.jpg" alt="" data-f="7" style="opacity:0">
+          <img src="/butler/assets/hall-8.jpg" alt="" data-f="8" style="opacity:0">
+          <div class="shade"></div>
+        </div>
+        <div id="leaf" class="doorway">
+          <img src="/butler/assets/door-leaf.jpg" alt="">
+          <div id="hatch">
+            <div id="window">
+              <div id="eye"></div>
+              <div class="glow"></div>
+            </div>
+          </div>
+        </div>
+        <img id="frame" src="/butler/assets/door-frame.webp" alt="">
+        <div id="glint"></div>
+      </div>
+    </div>
+    <div id="vignette"></div>
+    <div id="knock" aria-hidden="true">knock, knock</div>
+    <div id="card" aria-live="polite">
+      <div class="who">The Butler</div>
+      <div class="line" id="cardLine"></div>
+      <form id="ask" autocomplete="off">
+        <label for="name">Your name</label>
+        <input id="name" type="text" autocomplete="given-name" enterkeyhint="go" placeholder="e.g. Houdini" maxlength="40">
+        <button class="btn-gold" type="submit">ANNOUNCE ME</button>
+      </form>
+    </div>
+  </div>
+  <button id="skip" type="button">SKIP INTRO</button>
+</section>
+
+<noscript><p style="padding:24px">The Butler needs JavaScript. Do email <a href="mailto:enquiries@themodernmentalist.com">enquiries@themodernmentalist.com</a> or call <a href="tel:+447359342640">+44 7359 342640</a>.</p></noscript>
+
+<script src="/butler/portrait.js"></script>
+<script src="/butler/butler.js"></script>
+</body>
+</html>
